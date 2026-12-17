@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0662: Energy Conservation — Bunker Survival</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Bunker Telemetry HUD">
+      <div class="brand">
+        <div class="reactor-emblem" aria-hidden="true">⚡</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>ENERGY CONSERVATION</h1>
+            <span class="level-badge" id="levelBadge">LVL 1 / 5</span>
+          </div>
+          <span class="subtitle" id="levelSubtitle">Basic Energy Training (Easy)</span>
+        </div>
+      </div>
+
+      <div class="telemetry-group">
+        <div class="stat-pill">
+          <span class="stat-label">ENERGY</span>
+          <div class="mini-bar"><div class="mini-fill energy-fill" id="energyFill"></div></div>
+          <span class="stat-value" id="hudEnergy">100 / 100</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SURVIVAL</span>
+          <div class="mini-bar"><div class="mini-fill survival-fill" id="survivalFill"></div></div>
+          <span class="stat-value" id="hudSurvival">100%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">O₂</span>
+          <span class="stat-value" id="hudOxygen">98%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TEMP</span>
+          <span class="stat-value" id="hudTemp">22°C</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TIMER</span>
+          <span class="stat-value" id="hudTimer">00:30</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="hudScore">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="soundBtn" class="btn-bunker" type="button">Sound: ON</button>
+        <button id="pauseBtn" class="btn-bunker" type="button">Pause</button>
+        <button id="levelsBtn" class="btn-bunker" type="button">Levels</button>
+        <button id="restartBtn" class="btn-bunker" type="button">Restart</button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <aside class="control-panel" aria-label="Facility Systems">
+        <div class="panel-header">
+          <h2>SYSTEMS</h2>
+          <span id="batteryBadge" class="battery-badge hidden">BAT: 100%</span>
+        </div>
+        <div id="systemsList" class="systems-list"></div>
+        <div id="eventBanner" class="event-banner">All systems nominal.</div>
+      </aside>
+
+      <main class="stage-container">
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="960" height="560" tabindex="0" aria-label="Energy Conservation Bunker Canvas"></canvas>
+        </div>
+
+        <section id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+          <div class="card">
+            <h2 id="menuTitle">G0662: ENERGY CONSERVATION</h2>
+            <p class="desc">Manage a failing underground survival bunker. Allocate limited electrical power to critical systems and survive until the rescue countdown reaches zero.</p>
+            <ul class="instructions">
+              <li><strong>Toggle Systems:</strong> Click switches in the left panel or on the bunker canvas.</li>
+              <li><strong>Energy Budget:</strong> Remaining Energy = Total Energy &minus; Active System Costs.</li>
+              <li><strong>Priority:</strong> Keep <strong>Life Support</strong> and critical systems online!</li>
+            </ul>
+            <div class="actions">
+              <button id="playBtn" class="btn-bunker btn-primary" type="button">Play</button>
+              <button id="menuLevelsBtn" class="btn-bunker" type="button">Level Select</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="levelSelectOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+          <div class="card wide-card">
+            <div class="level-select-header">
+              <h2 id="levelsTitle">SELECT BUNKER SECTOR</h2>
+              <button id="closeLevelsBtn" class="btn-bunker" type="button">Back</button>
+            </div>
+            <div id="levelCardsGrid" class="level-cards-grid"></div>
+          </div>
+        </section>
+
+        <section id="pauseOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+          <div class="card">
+            <h2 id="pauseTitle">FACILITY PAUSED</h2>
+            <p class="desc">Power allocation suspended.</p>
+            <div class="actions">
+              <button id="resumeBtn" class="btn-bunker btn-primary" type="button">Resume</button>
+              <button id="pauseRestartBtn" class="btn-bunker" type="button">Restart</button>
+              <button id="pauseMenuBtn" class="btn-bunker" type="button">Main Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+          <div id="resultCard" class="card">
+            <h2 id="resultTitle">SECTOR STABILIZED!</h2>
+            <p id="resultBody">Facility survived until countdown completion.</p>
+            <div class="actions">
+              <button id="nextLevelBtn" class="btn-bunker btn-primary hidden" type="button">Next Level</button>
+              <button id="retryBtn" class="btn-bunker" type="button">Restart Level</button>
+              <button id="resultMenuBtn" class="btn-bunker" type="button">Main Menu</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
